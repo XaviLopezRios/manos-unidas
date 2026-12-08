@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear cuenta - Manos Unidas</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f7fc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenedor {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 25px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.logo {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    text-align: center;
+    color: #0876c5;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.descripcion {
+    text-align: center;
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #26364a;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5ee;
+    border-radius: 10px;
+    margin-bottom: 17px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #0876c5;
+}
+
+.boton {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #0876c5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.boton:hover {
+    background: #065f9f;
+}
+
+.iniciar {
+    text-align: center;
+    color: #718096;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.iniciar strong {
+    color: #0876c5;
+}
+
+.pie {
+    text-align: center;
+    color: #9aa7b5;
+    font-size: 11px;
+    margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="logo">🤝</div>
+
+    <h1>Crear una cuenta</h1>
+
+    <p class="descripcion">
+        Únete a Manos Unidas y comienza a comunicarte
+        sin barreras.
+    </p>
+
+    <form id="registro">
+
+        <label for="nombre">Nombre completo</label>
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Escribe tu nombre"
+            required
+        >
+
+        <label for="correo">Correo electrónico</label>
+        <input
+            type="email"
+            id="correo"
+            placeholder="ejemplo@correo.com"
+            required
+        >
+
+        <label for="contrasena">Contraseña</label>
+        <input
+            type="password"
+            id="contrasena"
+            placeholder="Crea una contraseña"
+            required
+        >
+
+        <label for="confirmar">Confirmar contraseña</label>
+        <input
+            type="password"
+            id="confirmar"
+            placeholder="Repite tu contraseña"
+            required
+        >
+
+        <button type="submit" class="boton">
+            Crear cuenta
+        </button>
+
+    </form>
+
+    <p class="iniciar">
+        ¿Ya tienes una cuenta?
+        <strong>Iniciar sesión</strong>
+    </p>
+
+    <p class="pie">
+        Manos Unidas · Comunicación para todos
+    </p>
+
+</div>
+
+<script>
+document.getElementById("registro").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const contrasena = document.getElementById("contrasena").value;
+    const confirmar = document.getElementById("confirmar").value;
+
+    if (contrasena !== confirmar) {
+        alert("Las contraseñas no coinciden.");
+        return;
+    }
+
+    alert("¡Formulario completado correctamente!");
+    window.location.href = "aplicacion4.html";
+});
+</script>
+
+</body>
+</html>

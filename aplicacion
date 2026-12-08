@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manos Unidas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf5ff;
+        }
+
+        .pantalla {
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            min-height: 550px;
+            margin: auto;
+            background: white;
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LOGOTIPO */
+
+        .logo {
+            text-align: center;
+            z-index: 2;
+            margin-top: -20px;
+        }
+
+        .icono {
+            width: 160px;
+            height: 160px;
+            margin: auto;
+            border-radius: 50%;
+            background: #e4f3ff;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 85px;
+        }
+
+        .logo h1 {
+            color: #1976c9;
+            font-size: 43px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .logo p {
+            color: #536477;
+            font-size: 17px;
+            margin-top: 12px;
+        }
+
+        /* BARRA DE CARGA */
+
+        .cargando {
+            width: 180px;
+            height: 9px;
+            background: #d2e5f5;
+            border-radius: 20px;
+            margin-top: 90px;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .barra {
+            width: 55%;
+            height: 100%;
+            background: #258ed0;
+            border-radius: 20px;
+            animation: cargar 2s infinite alternate;
+        }
+
+        @keyframes cargar {
+            from {
+                width: 20%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        /* OLAS INFERIORES */
+
+        .olas {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+        }
+
+        .ola {
+            position: absolute;
+            width: 150%;
+            height: 150px;
+            left: -20%;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .ola1 {
+            bottom: 65px;
+            background: #d4eaff;
+            transform: rotate(-8deg);
+        }
+
+        .ola2 {
+            bottom: 15px;
+            background: #a9d9fa;
+            transform: rotate(7deg);
+        }
+
+        .ola3 {
+            bottom: -55px;
+            background: #7fc4ef;
+            transform: rotate(-5deg);
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 400px) {
+            .logo h1 {
+                font-size: 35px;
+            }
+
+            .icono {
+                width: 135px;
+                height: 135px;
+                font-size: 70px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="pantalla">
+
+        <div class="logo">
+
+            <div class="icono">🤝</div>
+
+            <h1>Manos Unidas</h1>
+
+            <p>Unidos por una misma causa</p>
+
+        </div>
+
+        <div class="cargando">
+            <div class="barra"></div>
+        </div>
+
+        <div class="olas">
+            <div class="ola ola1"></div>
+            <div class="ola ola2"></div>
+            <div class="ola ola3"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

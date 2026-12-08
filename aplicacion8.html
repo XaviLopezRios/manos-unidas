@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voz a texto - Manos Unidas</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f9ff;
+  color: #263746;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 22px;
+  gap: 20px;
+}
+
+header a {
+  color: #247ac7;
+  text-decoration: none;
+  font-size: 28px;
+}
+
+header h2 {
+  font-size: 20px;
+}
+
+.contenedor {
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 25px;
+}
+
+.descripcion {
+  color: #778899;
+  font-size: 14px;
+}
+
+.microfono {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #d9edff;
+  margin: 45px auto 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 0 15px #edf6ff;
+}
+
+.microfono span {
+  font-size: 70px;
+}
+
+.estado {
+  color: #247ac7;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+}
+
+.iniciar {
+  background: #247ac7;
+  color: white;
+  width: 100%;
+  max-width: 300px;
+}
+
+.detener {
+  background: #e74c3c;
+  color: white;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 10px;
+}
+
+.resultado {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 35px;
+  text-align: left;
+  box-shadow: 0 4px 15px #00000010;
+  min-height: 130px;
+}
+
+.resultado h3 {
+  color: #247ac7;
+  font-size: 15px;
+}
+
+#texto {
+  color: #444;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.limpiar {
+  color: #247ac7;
+  background: #e4f2ff;
+  margin-top: 15px;
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="septima.html">‹</a>
+  <h2>Voz a texto</h2>
+</header>
+
+<div class="contenedor">
+
+  <h1>Convierte tu voz en texto</h1>
+
+  <p class="descripcion">
+    Presiona el micrófono y comienza a hablar.
+  </p>
+
+  <div class="microfono">
+    <span>🎙️</span>
+  </div>
+
+  <p class="estado" id="estado">
+    Presiona iniciar para hablar
+  </p>
+
+  <button class="iniciar" onclick="iniciarEscucha()">
+    🎤 Iniciar micrófono
+  </button>
+
+  <br>
+
+  <button class="detener" onclick="detenerEscucha()">
+    ■ Detener
+  </button>
+
+  <div class="resultado">
+    <h3>Tu voz convertida en texto:</h3>
+
+    <p id="texto">
+      Aquí aparecerán las palabras que digas...
+    </p>
+
+    <button class="limpiar" onclick="limpiarTexto()">
+      Limpiar texto
+    </button>
+  </div>
+
+</div>
+
+<script>
+const Reconocimiento =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let reconocimiento;
+let escuchando = false;
+let textoFinal = "";
+
+if (Reconocimiento) {
+  reconocimiento = new Reconocimiento();
+
+  reconocimiento.lang = "es-MX";
+  reconocimiento.continuous = true;
+  reconocimiento.interimResults = true;
+
+  reconocimiento.onresult = function(event) {
+    let textoTemporal = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      let frase = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        textoFinal += frase + " ";
+      } else {
+        textoTemporal += frase;
+      }
+    }
+
+    document.getElementById("texto").textContent =
+      textoFinal + textoTemporal;
+  };
+
+  reconocimiento.onstart = function() {
+    escuchando = true;
+    document.getElementById("estado").textContent =
+      "🎙️ Escuchando... habla ahora";
+  };
+
+  reconocimiento.onend = function() {
+    escuchando = false;
+    document.getElementById("estado").textContent =
+      "Micrófono detenido";
+  };
+
+  reconocimiento.onerror = function(event) {
+    escuchando = false;
+
+    document.getElementById("estado").textContent =
+      "No se pudo escuchar: " + event.error;
+  };
+
+} else {
+  document.getElementById("estado").textContent =
+    "Tu navegador no admite el reconocimiento de voz.";
+}
+
+function iniciarEscucha() {
+  if (!reconocimiento) {
+    alert("Prueba con Google Chrome o Microsoft Edge.");
+    return;
+  }
+
+  if (!escuchando) {
+    try {
+      reconocimiento.start();
+    } catch (error) {
+      document.getElementById("estado").textContent =
+        "No se pudo iniciar. Intenta nuevamente.";
+    }
+  }
+}
+
+function detenerEscucha() {
+  if (reconocimiento && escuchando) {
+    reconocimiento.stop();
+  }
+}
+
+function limpiarTexto() {
+  textoFinal = "";
+  document.getElementById("texto").textContent =
+    "Aquí aparecerán las palabras que digas...";
+}
+</script>
+
+</body>
+</html>

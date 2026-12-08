@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Permisos - Manos Unidas</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf5ff;
+        }
+
+        .pantalla {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TITULO */
+
+        h1 {
+            color: #17243a;
+            font-size: 29px;
+            text-align: center;
+            margin-top: 65px;
+            margin-bottom: 20px;
+        }
+
+        .subtitulo {
+            color: #536477;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+        }
+
+        /* PERMISOS */
+
+        .permisos {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .permiso {
+            width: 100%;
+            min-height: 105px;
+            background: #f7f9fc;
+            border-radius: 20px;
+            padding: 18px;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .icono {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+        }
+
+        .azul {
+            background: #e0f0ff;
+        }
+
+        .verde {
+            background: #ddf8ed;
+        }
+
+        .rojo {
+            background: #ffebeb;
+        }
+
+        .celeste {
+            background: #e4f1ff;
+        }
+
+        .texto h3 {
+            color: #17243a;
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .texto p {
+            color: #7c8793;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* BOTONES */
+
+        .boton {
+            width: 100%;
+            height: 65px;
+            background: #2585d0;
+            border: none;
+            border-radius: 35px;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: auto;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #1269a9;
+        }
+
+        .ahora {
+            text-align: center;
+            color: #1976c9;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 28px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="pantalla">
+
+        <h1>
+            Para ofrecerte la mejor experiencia
+        </h1>
+
+        <p class="subtitulo">
+            Necesitamos algunos permisos para
+            brindarte todas las funciones de
+            Manos Unidas.
+        </p>
+
+        <div class="permisos">
+
+            <!-- CAMARA -->
+
+            <div class="permiso">
+
+                <div class="icono azul">
+                    📷
+                </div>
+
+                <div class="texto">
+                    <h3>Cámara</h3>
+
+                    <p>
+                        Para realizar señas en tiempo real.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- MICROFONO -->
+
+            <div class="permiso">
+
+                <div class="icono verde">
+                    🎤
+                </div>
+
+                <div class="texto">
+                    <h3>Micrófono</h3>
+
+                    <p>
+                        Para convertir voz en texto.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- NOTIFICACIONES -->
+
+            <div class="permiso">
+
+                <div class="icono rojo">
+                    🔔
+                </div>
+
+                <div class="texto">
+                    <h3>Notificaciones</h3>
+
+                    <p>
+                        Para recibir avisos importantes.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ALMACENAMIENTO -->
+
+            <div class="permiso">
+
+                <div class="icono celeste">
+                    📁
+                </div>
+
+                <div class="texto">
+                    <h3>Almacenamiento</h3>
+
+                    <p>
+                        Para guardar tus traducciones.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="boton" onclick="permitir()">
+            Permitir todo
+        </button>
+
+        <a href="aplicacion6.html" class="ahora">
+            Ahora no
+        </a>
+
+    </div>
+
+    <script>
+
+        function permitir() {
+
+            alert(
+                "¡Gracias! Manos Unidas está lista para continuar."
+            );
+
+            window.location.href = "aplicacion6.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

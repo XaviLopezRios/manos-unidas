@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manos Unidas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #26344a;
+      padding-bottom: 85px;
+    }
+
+    header {
+      background: #526fc5;
+      color: white;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+      border: 2px solid white;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .bienvenida {
+      margin-bottom: 22px;
+    }
+
+    .bienvenida h2 {
+      margin-bottom: 8px;
+      color: #405bb0;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .tarjeta {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 3px 12px #00000012;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      color: #26344a;
+      width: 100%;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-3px);
+    }
+
+    .emoji {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta h3 {
+      margin-bottom: 8px;
+      color: #405bb0;
+    }
+
+    .tarjeta p {
+      line-height: 1.5;
+      color: #586579;
+    }
+
+    .vista {
+      display: none;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    .volver {
+      background: #526fc5;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .palabra {
+      background: white;
+      padding: 18px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 3px 10px #00000010;
+    }
+
+    .palabra .emoji {
+      font-size: 42px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd3e0;
+      border-radius: 9px;
+      margin: 10px 0;
+    }
+
+    input[type="file"] {
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .boton {
+      background: #526fc5;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 17px;
+      margin: 6px 4px 6px 0;
+      cursor: pointer;
+    }
+
+    .boton.secundario {
+      background: #68758a;
+    }
+
+    .perfil-foto {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 15px 0;
+      background: #e5eaf5;
+    }
+
+    .seccion {
+      background: white;
+      padding: 20px;
+      margin-top: 15px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px #00000010;
+    }
+
+    .seccion h3 {
+      margin-bottom: 12px;
+      color: #405bb0;
+    }
+
+    .seccion p {
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 -3px 12px #00000012;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 5px;
+    }
+
+    footer button {
+      border: none;
+      background: transparent;
+      color: #526fc5;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 7px;
+    }
+
+    .mensaje {
+      margin-top: 10px;
+      color: #405bb0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤝 Manos Unidas</h1>
+  <img
+    id="avatar"
+    class="avatar"
+    alt="Foto de perfil"
+    onclick="mostrarVista('perfil')"
+  >
+</header>
+
+<main>
+
+  <!-- INICIO -->
+  <section id="inicio" class="vista activa">
+
+    <div class="bienvenida">
+      <h2>¡Hola, <span id="nombreInicio">Usuario</span>!</h2>
+      <p>Aprendamos a comunicarnos de una manera más inclusiva.</p>
+    </div>
+
+    <div class="tarjetas">
+
+      <button class="tarjeta" onclick="location.href='aplicacion7.html'">
+        <div class="emoji">🤟</div>
+        <h3>Práctica de señas</h3>
+        <p>Practica tus movimientos utilizando la cámara.</p>
+      </button>
+
+      <button class="tarjeta" onclick="location.href='aplicacion8.html'">
+        <div class="emoji">🎤</div>
+        <h3>Voz a texto</h3>
+        <p>Convierte lo que dices en palabras escritas.</p>
+      </button>
+
+      <button class="tarjeta" onclick="mostrarVista('diccionario')">
+        <div class="emoji">📖</div>
+        <h3>Diccionario</h3>
+        <p>Consulta palabras y aprende nuevas señas.</p>
+      </button>
+
+      <button class="tarjeta" onclick="mostrarVista('ajustes')">
+        <div class="emoji">⚙️</div>
+        <h3>Ajustes</h3>
+        <p>Personaliza tu experiencia en la aplicación.</p>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- DICCIONARIO -->
+  <section id="diccionario" class="vista">
+
+    <button class="volver" onclick="mostrarVista('inicio')">← Volver</button>
+
+    <h2>📖 Diccionario</h2>
+    <p>Explora algunas palabras básicas.</p>
+
+    <div class="lista">
+
+      <div class="palabra">
+        <div class="emoji">👋</div>
+        <h3>Hola</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">🙏</div>
+        <h3>Gracias</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">🤲</div>
+        <h3>Por favor</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">👋</div>
+        <h3>Adiós</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">👍</div>
+        <h3>Sí</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">✋</div>
+        <h3>No</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">🆘</div>
+        <h3>Ayuda</h3>
+      </div>
+
+      <div class="palabra">
+        <div class="emoji">💧</div>
+        <h3>Agua</h3>
+      </div>
+
+    </div>
+
+    <p class="mensaje">
+      Nota: los emojis son ilustraciones decorativas, no representaciones
+      verificadas de las señas de la Lengua de Señas Mexicana (LSM).
+    </p>
+
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil" class="vista">
+
+    <button class="volver" onclick="mostrarVista('inicio')">← Volver</button>
+
+    <h2>👤 Mi perfil</h2>
+
+    <div class="seccion">
+      <h3>Foto de perfil</h3>
+
+      <img id="fotoPerfil" class="perfil-foto" alt="Foto de perfil">
+
+      <input
+        type="file"
+        id="selectorFoto"
+        accept="image/*"
+        onchange="cambiarFoto(event)"
+      >
+
+      <h3>Nombre</h3>
+
+      <input
+        type="text"
+        id="nombrePerfil"
+        placeholder="Escribe tu nombre"
+        maxlength="40"
+      >
+
+      <button class="boton" onclick="guardarPerfil()">Guardar cambios</button>
+
+      <p id="mensajePerfil" class="mensaje"></p>
+    </div>
+
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="ajustes" class="vista">
+
+    <button class="volver" onclick="mostrarVista('inicio')">← Volver</button>
+
+    <h2>⚙️ Ajustes</h2>
+
+    <div class="seccion">
+      <h3>Personalización</h3>
+
+      <p>Modifica el nombre que aparece en tu aplicación.</p>
+
+      <input
+        type="text"
+        id="nombreAjustes"
+        placeholder="Tu nombre"
+        maxlength="40"
+      >
+
+      <button class="boton" onclick="guardarNombreAjustes()">Guardar nombre</button>
+
+      <p id="mensajeAjustes" class="mensaje"></p>
+    </div>
+
+    <div class="seccion">
+      <h3>🔠 Tamaño del texto</h3>
+
+      <p id="tamanoTexto">Tamaño actual: normal</p>
+
+      <button class="boton" onclick="cambiarTexto(1)">Aumentar texto</button>
+      <button class="boton secundario" onclick="cambiarTexto(-1)">Disminuir texto</button>
+    </div>
+
+    <div class="seccion">
+      <h3>🖼️ Foto de perfil</h3>
+      <p>Para cambiar tu fotografía, entra a la sección Perfil.</p>
+      <button class="boton" onclick="mostrarVista('perfil')">Ir a mi perfil</button>
+    </div>
+
+    <div class="seccion">
+      <h3>🔒 Privacidad</h3>
+      <p>
+        Tu nombre y fotografía se guardan en el almacenamiento local
+        de este navegador. No se crea una cuenta ni se envían
+        automáticamente a un servidor.
+      </p>
+    </div>
+
+    <div class="seccion">
+      <h3>🚪 Cerrar sesión</h3>
+      <p>Esto borrará el nombre y la fotografía guardados en este navegador.</p>
+
+      <button class="boton secundario" onclick="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <button onclick="mostrarVista('inicio')">🏠 Inicio</button>
+  <button onclick="mostrarVista('diccionario')">📖 Diccionario</button>
+  <button onclick="mostrarVista('perfil')">👤 Perfil</button>
+</footer>
+
+<script>
+  let tamano = Number(localStorage.getItem("manosTexto")) || 16;
+
+  function mostrarVista(nombre) {
+    document.querySelectorAll(".vista").forEach(vista => {
+      vista.classList.remove("activa");
+    });
+
+    const seleccionada = document.getElementById(nombre);
+
+    if (seleccionada) {
+      seleccionada.classList.add("activa");
+    }
+
+    if (nombre === "perfil") {
+      cargarPerfil();
+    }
+
+    if (nombre === "ajustes") {
+      cargarAjustes();
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  function cargarPerfil() {
+    const nombre = localStorage.getItem("manosNombre") || "";
+
+    document.getElementById("nombrePerfil").value = nombre;
+
+    const foto = localStorage.getItem("manosFoto") || "";
+
+    document.getElementById("fotoPerfil").src =
+      foto || imagenPredeterminada();
+  }
+
+  function imagenPredeterminada() {
+    return "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+          <rect width="120" height="120" fill="#e5eaf5"/>
+          <circle cx="60" cy="43" r="23" fill="#9aa9c8"/>
+          <path d="M18 115 Q20 72 60 72 Q100 72 102 115" fill="#9aa9c8"/>
+        </svg>
+      `);
+  }
+
+  function cambiarFoto(evento) {
+    const archivo = evento.target.files[0];
+
+    if (!archivo) return;
+
+    if (!archivo.type.startsWith("image/")) {
+      alert("Selecciona un archivo de imagen.");
+      return;
+    }
+
+    const lector = new FileReader();
+
+    lector.onload = function(e) {
+      const foto = e.target.result;
+
+      document.getElementById("fotoPerfil").src = foto;
+
+      try {
+        localStorage.setItem("manosFoto", foto);
+      } catch (error) {
+        alert("La imagen es demasiado grande. Prueba con otra fotografía.");
+      }
+    };
+
+    lector.readAsDataURL(archivo);
+  }
+
+  function guardarPerfil() {
+    const nombre = document.getElementById("nombrePerfil").value.trim();
+
+    localStorage.setItem("manosNombre", nombre);
+
+    actualizarNombre();
+
+    document.getElementById("mensajePerfil").textContent =
+      "¡Tu perfil se guardó correctamente!";
+  }
+
+  function guardarNombreAjustes() {
+    const nombre = document.getElementById("nombreAjustes").value.trim();
+
+    localStorage.setItem("manosNombre", nombre);
+
+    actualizarNombre();
+
+    document.getElementById("mensajeAjustes").textContent =
+      "¡Nombre actualizado!";
+  }
+
+  function actualizarNombre() {
+    const nombre = localStorage.getItem("manosNombre") || "Usuario";
+
+    document.getElementById("nombreInicio").textContent = nombre;
+
+    document.getElementById("avatar").src =
+      localStorage.getItem("manosFoto") || imagenPredeterminada();
+  }
+
+  function cargarAjustes() {
+    document.getElementById("nombreAjustes").value =
+      localStorage.getItem("manosNombre") || "";
+
+    actualizarTexto();
+  }
+
+  function cambiarTexto(cantidad) {
+    tamano = Math.max(12, Math.min(24, tamano + cantidad));
+
+    localStorage.setItem("manosTexto", tamano);
+
+    actualizarTexto();
+  }
+
+  function actualizarTexto() {
+    document.body.style.fontSize = tamano + "px";
+
+    document.getElementById("tamanoTexto").textContent =
+      "Tamaño actual: " + tamano + " px";
+  }
+
+  function cerrarSesion() {
+    const confirmar = confirm(
+      "¿Seguro que deseas borrar tu nombre y fotografía?"
+    );
+
+    if (!confirmar) return;
+
+    localStorage.removeItem("manosNombre");
+    localStorage.removeItem("manosFoto");
+
+    actualizarNombre();
+    cargarPerfil();
+
+    alert("Se borraron los datos locales del perfil.");
+
+    mostrarVista("inicio");
+  }
+
+  actualizarNombre();
+  actualizarTexto();
+</script>
+
+</body>
+</html>
